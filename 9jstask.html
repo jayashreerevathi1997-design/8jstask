@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 CSS Animation & Responsive Tasks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        h2 {
+            background: #333;
+            color: white;
+            padding: 10px;
+            margin: 20px 0 10px;
+            border-radius: 5px;
+        }
+
+        .task {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .task h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .demo-area {
+            min-height: 100px;
+            border: 2px dashed #ddd;
+            padding: 20px;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ========== TASK 1: Box moving left to right ========== */
+        @keyframes moveLeftRight {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100% - 50px)); }
+        }
+
+        .task1-box {
+            width: 50px;
+            height: 50px;
+            background: #007bff;
+            animation: moveLeftRight 2s ease-in-out infinite alternate;
+        }
+
+        /* ========== TASK 2: Loading text animation ========== */
+        @keyframes loadingDots {
+            0% { content: 'Loading'; }
+            25% { content: 'Loading.'; }
+            50% { content: 'Loading..'; }
+            75% { content: 'Loading...'; }
+            100% { content: 'Loading'; }
+        }
+
+        @keyframes blink {
+            0%, 20% { opacity: 0; }
+            40%, 100% { opacity: 1; }
+        }
+
+        .loading-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .loading-text .dot {
+            animation: blink 1.4s infinite;
+        }
+
+        .loading-text .dot:nth-child(2) { animation-delay: 0.2s; }
+        .loading-text .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        /* ========== TASK 3: Fade in and slide up ========== */
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .task3-div {
+            background: #28a745;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            animation: fadeSlideUp 1s ease-out forwards;
+        }
+
+        /* ========== TASK 4: Button triggers animation ========== */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .task4-box {
+            width: 50px;
+            height: 50px;
+            background: #dc3545;
+            margin-top: 10px;
+        }
+
+        .task4-box.animate {
+            animation: spin 1s ease-in-out;
+        }
+
+        .task4-btn {
+            padding: 10px 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* ========== TASK 5: Flip card on hover ========== */
+        .flip-card {
+            width: 200px;
+            height: 150px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .flip-card-front {
+            background: #6f42c1;
+            color: white;
+        }
+
+        .flip-card-back {
+            background: #fd7e14;
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        /* ========== TASK 6: Progress bar animation ========== */
+        @keyframes progressFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #007bff, #28a745);
+            animation: progressFill 3s ease-out forwards;
+        }
+
+        /* ========== TASK 7: Bouncing ball ========== */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+                animation-timing-function: ease-out;
+            }
+            50% {
+                transform: translateY(-100px);
+                animation-timing-function: ease-in;
+            }
+        }
+
+        .bouncing-ball {
+            width: 50px;
+            height: 50px;
+            background: #e83e8c;
+            border-radius: 50%;
+            animation: bounce 1s infinite;
+            margin-top: 100px;
+        }
+
+        /* ========== TASK 8: Rotating loader ========== */
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .rotating-loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #e9ecef;
+            border-top: 5px solid #007bff;
+            border-radius: 50%;
+            animation: rotate 1s linear infinite;
+        }
+
+        /* ========== TASK 9: Text color change ========== */
+        @keyframes colorChange {
+            0% { color: #007bff; }
+            25% { color: #28a745; }
+            50% { color: #dc3545; }
+            75% { color: #fd7e14; }
+            100% { color: #007bff; }
+        }
+
+        .color-text {
+            font-size: 28px;
+            font-weight: bold;
+            animation: colorChange 4s infinite;
+        }
+
+        /* ========== TASK 10: Pulse button ========== */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+        }
+
+        .pulse-btn {
+            padding: 15px 30px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        /* ========== TASK 11: Pause animation on hover ========== */
+        .task11-box {
+            width: 50px;
+            height: 50px;
+            background: #17a2b8;
+            animation: moveLeftRight 2s ease-in-out infinite alternate;
+        }
+
+        .task11-box:hover {
+            animation-play-state: paused;
+        }
+
+        /* ========== TASK 12: Change animation speed ========== */
+        .task12-box {
+            width: 50px;
+            height: 50px;
+            background: #6610f2;
+            animation: rotate 2s linear infinite;
+        }
+
+        .task12-box.fast {
+            animation-duration: 0.5s;
+        }
+
+        .task12-box.slow {
+            animation-duration: 4s;
+        }
+
+        /* ========== TASK 13: Animation runs once on load ========== */
+        @keyframes slideIn {
+            0% { transform: translateX(-100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .task13-div {
+            background: #20c997;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            animation: slideIn 1s ease-out forwards;
+            animation-iteration-count: 1;
+        }
+
+        /* ========== TASK 14: Alternating positions ========== */
+        @keyframes alternate {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(200px); }
+        }
+
+        .task14-div {
+            width: 50px;
+            height: 50px;
+            background: #ffc107;
+            animation: alternate 1s ease-in-out infinite alternate;
+        }
+
+        /* ========== TASK 15: Animation with delay ========== */
+        .task15-box {
+            width: 50px;
+            height: 50px;
+            background: #343a40;
+            animation: fadeSlideUp 1s ease-out forwards;
+            animation-delay: 2s;
+            opacity: 0;
+        }
+
+        /* ========== TASK 16: Add/remove class with JS ========== */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .task16-box {
+            width: 100px;
+            height: 100px;
+            background: #e83e8c;
+            margin: 10px 0;
+        }
+
+        .task16-box.shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* ========== TASK 17: Scale and rotate on hover ========== */
+        .task17-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #007bff, #6f42c1);
+            transition: transform 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .task17-box:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        /* ========== TASK 18: Typing effect ========== */
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 20ch; }
+        }
+
+        @keyframes blinkCursor {
+            50% { border-color: transparent; }
+        }
+
+        .typing-text {
+            font-family: monospace;
+            font-size: 20px;
+            width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #333;
+            animation: typing 3s steps(20) forwards, blinkCursor 0.7s infinite;
+        }
+
+        /* ========== TASK 19: Background gradient animation ========== */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .task19-box {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(270deg, #007bff, #28a745, #dc3545, #ffc107);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            border-radius: 10px;
+        }
+
+        /* ========== TASK 20: Shake on button click ========== */
+        .task20-box {
+            width: 100px;
+            height: 100px;
+            background: #fd7e14;
+            margin: 10px 0;
+        }
+
+        .task20-box.shaking {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* ========== TASK 21: Stop and restart animation ========== */
+        .task21-box {
+            width: 50px;
+            height: 50px;
+            background: #17a2b8;
+            animation: rotate 2s linear infinite;
+        }
+
+        .task21-box.stopped {
+            animation-play-state: paused;
+        }
+
+        /* ========== TASK 22: Fill bar 0% to 100% ========== */
+        @keyframes fillBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .task22-bar {
+            height: 40px;
+            background: #e9ecef;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .task22-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            width: 0%;
+        }
+
+        .task22-fill.animate {
+            animation: fillBar 2s ease-out forwards;
+        }
+
+        /* ========== TASK 23: Multiple elements with different delays ========== */
+        .task23-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .task23-item {
+            width: 50px;
+            height: 50px;
+            background: #6f42c1;
+            border-radius: 50%;
+            opacity: 0;
+            animation: fadeSlideUp 0.5s ease-out forwards;
+        }
+
+        .task23-item:nth-child(1) { animation-delay: 0s; }
+        .task23-item:nth-child(2) { animation-delay: 0.2s; }
+        .task23-item:nth-child(3) { animation-delay: 0.4s; }
+        .task23-item:nth-child(4) { animation-delay: 0.6s; }
+        .task23-item:nth-child(5) { animation-delay: 0.8s; }
+
+        /* ========== TASK 24: animation-fill-mode ========== */
+        @keyframes fillModeDemo {
+            0% { transform: translateX(0); background: #007bff; }
+            100% { transform: translateX(200px); background: #dc3545; }
+        }
+
+        .task24-box {
+            width: 50px;
+            height: 50px;
+            background: #007bff;
+            animation: fillModeDemo 2s ease-out forwards;
+            /* forwards keeps the final state */
+        }
+
+        /* ========== TASK 25: Opacity and position change ========== */
+        @keyframes opacityPosition {
+            0% { opacity: 0; transform: translate(-50px, -50px); }
+            50% { opacity: 0.5; transform: translate(0, 0); }
+            100% { opacity: 1; transform: translate(50px, 0); }
+        }
+
+        .task25-box {
+            width: 50px;
+            height: 50px;
+            background: #e83e8c;
+            animation: opacityPosition 2s ease-in-out infinite alternate;
+        }
+
+        /* ========== TASK 26: Responsive layout - 3 breakpoints ========== */
+        .task26-container {
+            display: grid;
+            gap: 15px;
+            grid-template-columns: 1fr; /* Mobile */
+        }
+
+        @media (min-width: 768px) {
+            .task26-container {
+                grid-template-columns: repeat(2, 1fr); /* Tablet */
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .task26-container {
+                grid-template-columns: repeat(4, 1fr); /* Desktop */
+            }
+        }
+
+        .task26-item {
+            background: #007bff;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        /* ========== TASK 27: Animation behavior based on screen size ========== */
+        .task27-box {
+            width: 50px;
+            height: 50px;
+            background: #28a745;
+            animation: moveLeftRight 2s ease-in-out infinite alternate;
+        }
+
+        @media (min-width: 768px) {
+            .task27-box {
+                animation: bounce 1s infinite;
+                margin-top: 100px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .task27-box {
+                animation: rotate 2s linear infinite;
+                margin-top: 0;
+            }
+        }
+
+        /* ========== TASK 28: Disable animations on small screens ========== */
+        .task28-box {
+            width: 50px;
+            height: 50px;
+            background: #dc3545;
+            animation: pulse 2s infinite;
+        }
+
+        @media (max-width: 600px) {
+            .task28-box {
+                animation: none;
+            }
+        }
+
+        /* ========== TASK 29: Responsive navbar with animated open/close ========== */
+        .task29-navbar {
+            background: #343a40;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task29-logo {
+            color: white;
+            font-weight: bold;
+        }
+
+        .task29-menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .task29-menu a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .task29-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .task29-toggle {
+                display: block;
+            }
+
+            .task29-menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: #343a40;
+                flex-direction: column;
+                padding: 20px;
+                animation: slideDown 0.3s ease-out;
+            }
+
+            .task29-menu.open {
+                display: flex;
+            }
+        }
+
+        /* ========== TASK 30: Animation duration for mobile/desktop ========== */
+        .task30-box {
+            width: 50px;
+            height: 50px;
+            background: #fd7e14;
+            animation: rotate 4s linear infinite; /* Mobile - slower */
+        }
+
+        @media (min-width: 768px) {
+            .task30-box {
+                animation-duration: 1s; /* Desktop - faster */
+            }
+        }
+
+        /* ========== TASK 31: Responsive card layout with hover ========== */
+        .task31-container {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .task31-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .task31-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .task31-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .task31-card-img {
+            height: 150px;
+            background: linear-gradient(45deg, #007bff, #6f42c1);
+        }
+
+        .task31-card-body {
+            padding: 15px;
+        }
+
+        /* ========== TASK 32: Grid to flex with media queries ========== */
+        .task32-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .task32-container {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        .task32-item {
+            background: #20c997;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        /* ========== TASK 33: Sidebar slides in on mobile ========== */
+        .task33-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+
+        .task33-sidebar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background: #343a40;
+            color: white;
+            padding: 20px;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .task33-sidebar.open {
+            transform: translateX(0);
+        }
+
+        @media (min-width: 768px) {
+            .task33-sidebar {
+                transform: translateX(0);
+                position: relative;
+            }
+        }
+
+        /* ========== TASK 34: Animate layout reflow ========== */
+        .task34-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            transition: all 0.5s ease;
+        }
+
+        .task34-item {
+            flex: 1 1 100%;
+            background: #6610f2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            transition: flex 0.5s ease;
+        }
+
+        @media (min-width: 768px) {
+            .task34-item {
+                flex: 1 1 30%;
+            }
+        }
+
+        /* ========== TASK 35: Responsive image gallery with zoom ========== */
+        .task35-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .task35-gallery {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .task35-img {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(45deg, #e83e8c, #fd7e14);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .task35-img:hover {
+            transform: scale(1.1);
+        }
+
+        /* ========== TASK 36: Change animation direction with media queries ========== */
+        @keyframes slideHorizontal {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100px); }
+        }
+
+        .task36-box {
+            width: 50px;
+            height: 50px;
+            background: #17a2b8;
+            animation: slideHorizontal 1s ease-in-out infinite alternate;
+        }
+
+        @media (min-width: 768px) {
+            .task36-box {
+                animation-direction: alternate-reverse;
+            }
+        }
+
+        /* ========== TASK 37: Different text animation mobile vs desktop ========== */
+        @keyframes textSlide {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes textFade {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .task37-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6f42c1;
+            animation: textSlide 1s ease-out; /* Mobile */
+        }
+
+        @media (min-width: 768px) {
+            .task37-text {
+                animation: textFade 1s ease-out; /* Desktop */
+            }
+        }
+
+        /* ========== TASK 38: Responsive banner with animated text ========== */
+        .task38-banner {
+            background: linear-gradient(135deg, #007bff, #6f42c1);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            border-radius: 10px;
+        }
+
+        @keyframes bannerTextPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .task38-banner h2 {
+            font-size: 24px;
+            animation: bannerTextPop 0.8s ease-out;
+        }
+
+        @media (min-width: 768px) {
+            .task38-banner h2 {
+                font-size: 36px;
+            }
+        }
+
+        /* ========== TASK 39: Reduce motion on small screens ========== */
+        .task39-box {
+            width: 100px;
+            height: 100px;
+            background: #28a745;
+            animation: bounce 1s infinite, colorChange 4s infinite;
+            margin-top: 100px;
+        }
+
+        @media (max-width: 600px) {
+            .task39-box {
+                animation: none;
+                margin-top: 0;
+                transition: background 0.3s;
+            }
+        }
+
+        /* ========== TASK 40: Different hover animations per device ========== */
+        .task40-btn {
+            padding: 15px 30px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .task40-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @media (min-width: 768px) {
+            .task40-btn:hover {
+                transform: rotate(5deg) scale(1.05);
+                background: #c82333;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .task40-btn:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(220, 53, 69, 0.4);
+            }
+        }
+
+        /* ========== TASK 41: Animate height on breakpoint switch ========== */
+        .task41-box {
+            background: #ffc107;
+            padding: 20px;
+            height: 100px;
+            transition: height 0.5s ease;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .task41-box {
+                height: 200px;
+            }
+        }
+
+        /* ========== TASK 42: Responsive modal with animation ========== */
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .task42-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .task42-overlay.open {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .task42-modal {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        /* ========== TASK 43: Change timing function with media queries ========== */
+        .task43-box {
+            width: 50px;
+            height: 50px;
+            background: #6610f2;
+            animation: moveLeftRight 2s linear infinite alternate; /* Mobile */
+        }
+
+        @media (min-width: 768px) {
+            .task43-box {
+                animation-timing-function: ease-in-out; /* Tablet */
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .task43-box {
+                animation-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Desktop */
+            }
+        }
+
+        /* ========== TASK 44: Responsive footer with animated links ========== */
+        .task44-footer {
+            background: #343a40;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .task44-footer {
+                flex-direction: row;
+                justify-content: space-around;
+            }
+        }
+
+        .task44-footer a {
+            color: white;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .task44-footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #007bff;
+            transition: width 0.3s;
+        }
+
+        .task44-footer a:hover::after {
+            width: 100%;
+        }
+
+        /* ========== TASK 45: Menu items animate differently by screen size ========== */
+        .task45-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .task45-menu {
+                flex-direction: row;
+            }
+        }
+
+        .task45-menu-item {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+
+        .task45-menu-item:hover {
+            transform: translateX(10px); /* Mobile - slide right */
+        }
+
+        @media (min-width: 768px) {
+            .task45-menu-item:hover {
+                transform: translateY(-5px); /* Desktop - lift up */
+            }
+        }
+
+        /* ========== TASK 46: Animate on scroll (Intersection Observer) ========== */
+        .task46-section {
+            padding: 50px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .task46-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== TASK 47: Combine transition and keyframes ========== */
+        .task47-box {
+            width: 100px;
+            height: 100px;
+            background: #e83e8c;
+            border-radius: 10px;
+            animation: pulse 2s infinite;
+            transition: background 0.3s, border-radius 0.3s;
+        }
+
+        .task47-box:hover {
+            background: #c82333;
+            border-radius: 50%;
+        }
+
+        /* ========== TASK 48: Responsive dashboard with animated cards ========== */
+        .task48-dashboard {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .task48-dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .task48-dashboard {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .task48-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeSlideUp 0.5s ease-out forwards;
+        }
+
+        .task48-card:nth-child(1) { animation-delay: 0s; }
+        .task48-card:nth-child(2) { animation-delay: 0.1s; }
+        .task48-card:nth-child(3) { animation-delay: 0.2s; }
+        .task48-card:nth-child(4) { animation-delay: 0.3s; }
+
+        .task48-card-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* ========== TASK 49: Animations enabled only on desktop ========== */
+        .task49-box {
+            width: 100px;
+            height: 100px;
+            background: #fd7e14;
+            border-radius: 10px;
+        }
+
+        @media (min-width: 1024px) {
+            .task49-box {
+                animation: bounce 1s infinite, colorChange 4s infinite;
+                margin-top: 100px;
+            }
+        }
+
+        /* ========== TASK 50: Fully responsive page with adaptive animations ========== */
+        .task50-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .task50-hero h2 {
+            font-size: 24px;
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease-out 0.2s forwards;
+        }
+
+        .task50-hero p {
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease-out 0.4s forwards;
+        }
+
+        .task50-features {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+            grid-template-columns: 1fr;
+        }
+
+        .task50-feature {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            opacity: 0;
+            animation: fadeSlideUp 0.6s ease-out forwards;
+        }
+
+        .task50-feature:nth-child(1) { animation-delay: 0.3s; }
+        .task50-feature:nth-child(2) { animation-delay: 0.4s; }
+        .task50-feature:nth-child(3) { animation-delay: 0.5s; }
+
+        .task50-feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .task50-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #007bff, #6f42c1);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            animation: pulse 2s infinite;
+        }
+
+        /* Mobile styles */
+        @media (max-width: 600px) {
+            .task50-hero h2 { font-size: 20px; }
+            .task50-icon { animation: none; }
+            .task50-feature:hover { transform: none; }
+        }
+
+        /* Tablet styles */
+        @media (min-width: 601px) and (max-width: 1023px) {
+            .task50-hero h2 { font-size: 28px; }
+            .task50-features { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Desktop styles */
+        @media (min-width: 1024px) {
+            .task50-hero { padding: 60px 40px; }
+            .task50-hero h2 { font-size: 36px; }
+            .task50-features { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <h1>50 CSS Animation & Responsive Tasks</h1>
+
+    <!-- TASK 1 -->
+    <div class="task">
+        <h3>Task 1: Box moving left to right continuously</h3>
+        <div class="demo-area">
+            <div class="task1-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 2 -->
+    <div class="task">
+        <h3>Task 2: Loading text animation</h3>
+        <div class="demo-area">
+            <div class="loading-text">
+                Loading<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 3 -->
+    <div class="task">
+        <h3>Task 3: Fade in and slide up on page load</h3>
+        <div class="demo-area">
+            <div class="task3-div">I faded in and slid up!</div>
+        </div>
+    </div>
+
+    <!-- TASK 4 -->
+    <div class="task">
+        <h3>Task 4: Button triggers CSS animation on click</h3>
+        <div class="demo-area">
+            <button class="task4-btn" onclick="triggerSpin()">Click to Spin</button>
+            <div class="task4-box" id="task4Box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 5 -->
+    <div class="task">
+        <h3>Task 5: Card flips on hover</h3>
+        <div class="demo-area">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Front Side</div>
+                    <div class="flip-card-back">Back Side</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 6 -->
+    <div class="task">
+        <h3>Task 6: Progress bar animation</h3>
+        <div class="demo-area">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 7 -->
+    <div class="task">
+        <h3>Task 7: Bouncing ball animation</h3>
+        <div class="demo-area" style="height: 200px;">
+            <div class="bouncing-ball"></div>
+        </div>
+    </div>
+
+    <!-- TASK 8 -->
+    <div class="task">
+        <h3>Task 8: Rotating loader</h3>
+        <div class="demo-area">
+            <div class="rotating-loader"></div>
+        </div>
+    </div>
+
+    <!-- TASK 9 -->
+    <div class="task">
+        <h3>Task 9: Text color change animation</h3>
+        <div class="demo-area">
+            <div class="color-text">Rainbow Text!</div>
+        </div>
+    </div>
+
+    <!-- TASK 10 -->
+    <div class="task">
+        <h3>Task 10: Pulse animation for button</h3>
+        <div class="demo-area">
+            <button class="pulse-btn">Pulsing Button</button>
+        </div>
+    </div>
+
+    <!-- TASK 11 -->
+    <div class="task">
+        <h3>Task 11: Pause animation on hover</h3>
+        <div class="demo-area">
+            <p>Hover over the box to pause:</p>
+            <div class="task11-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 12 -->
+    <div class="task">
+        <h3>Task 12: Change animation speed with button</h3>
+        <div class="demo-area">
+            <button onclick="setSpeed('fast')">Fast</button>
+            <button onclick="setSpeed('normal')">Normal</button>
+            <button onclick="setSpeed('slow')">Slow</button>
+            <div class="task12-box" id="task12Box" style="margin-top: 15px;"></div>
+        </div>
+    </div>
+
+    <!-- TASK 13 -->
+    <div class="task">
+        <h3>Task 13: Animation runs only once on page load</h3>
+        <div class="demo-area">
+            <div class="task13-div">I slid in only once!</div>
+        </div>
+    </div>
+
+    <!-- TASK 14 -->
+    <div class="task">
+        <h3>Task 14: Alternating positions with animation-direction</h3>
+        <div class="demo-area">
+            <div class="task14-div"></div>
+        </div>
+    </div>
+
+    <!-- TASK 15 -->
+    <div class="task">
+        <h3>Task 15: Animation starts after delay (2s)</h3>
+        <div class="demo-area">
+            <div class="task15-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 16 -->
+    <div class="task">
+        <h3>Task 16: Trigger animation by adding/removing class</h3>
+        <div class="demo-area">
+            <button onclick="triggerShake()">Shake it!</button>
+            <div class="task16-box" id="task16Box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 17 -->
+    <div class="task">
+        <h3>Task 17: Scale and rotate on hover</h3>
+        <div class="demo-area">
+            <div class="task17-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 18 -->
+    <div class="task">
+        <h3>Task 18: Typing effect animation</h3>
+        <div class="demo-area">
+            <div class="typing-text">Hello, I am typing!</div>
+        </div>
+    </div>
+
+    <!-- TASK 19 -->
+    <div class="task">
+        <h3>Task 19: Background gradient animation</h3>
+        <div class="demo-area">
+            <div class="task19-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 20 -->
+    <div class="task">
+        <h3>Task 20: Box shakes when button clicked</h3>
+        <div class="demo-area">
+            <button onclick="shakeBox()">Shake the Box!</button>
+            <div class="task20-box" id="task20Box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 21 -->
+    <div class="task">
+        <h3>Task 21: Stop and restart animation with JavaScript</h3>
+        <div class="demo-area">
+            <button onclick="stopAnimation()">Stop</button>
+            <button onclick="restartAnimation()">Restart</button>
+            <div class="task21-box" id="task21Box" style="margin-top: 15px;"></div>
+        </div>
+    </div>
+
+    <!-- TASK 22 -->
+    <div class="task">
+        <h3>Task 22: Fill bar from 0% to 100%</h3>
+        <div class="demo-area">
+            <button onclick="fillBar()">Start Fill</button>
+            <div class="task22-bar" style="margin-top: 15px;">
+                <div class="task22-fill" id="task22Fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 23 -->
+    <div class="task">
+        <h3>Task 23: Multiple elements with different delays</h3>
+        <div class="demo-area">
+            <div class="task23-container">
+                <div class="task23-item"></div>
+                <div class="task23-item"></div>
+                <div class="task23-item"></div>
+                <div class="task23-item"></div>
+                <div class="task23-item"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 24 -->
+    <div class="task">
+        <h3>Task 24: Animation with animation-fill-mode: forwards</h3>
+        <div class="demo-area">
+            <div class="task24-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 25 -->
+    <div class="task">
+        <h3>Task 25: Animation changes opacity and position</h3>
+        <div class="demo-area">
+            <div class="task25-box"></div>
+        </div>
+    </div>
+
+    <h2>Responsive Design Tasks (26-50)</h2>
+
+    <!-- TASK 26 -->
+    <div class="task">
+        <h3>Task 26: Responsive layout with 3 breakpoints</h3>
+        <div class="demo-area">
+            <div class="task26-container">
+                <div class="task26-item">Item 1</div>
+                <div class="task26-item">Item 2</div>
+                <div class="task26-item">Item 3</div>
+                <div class="task26-item">Item 4</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 27 -->
+    <div class="task">
+        <h3>Task 27: Animation behavior based on screen size</h3>
+        <p>Mobile: Left-right | Tablet: Bounce | Desktop: Rotate</p>
+        <div class="demo-area" style="height: 150px;">
+            <div class="task27-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 28 -->
+    <div class="task">
+        <h3>Task 28: Disable animations on screens &lt; 600px</h3>
+        <div class="demo-area">
+            <div class="task28-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 29 -->
+    <div class="task">
+        <h3>Task 29: Responsive navbar with animated open/close</h3>
+        <div class="demo-area" style="position: relative; padding: 0;">
+            <nav class="task29-navbar">
+                <span class="task29-logo">Logo</span>
+                <button class="task29-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="task29-menu" id="task29Menu">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- TASK 30 -->
+    <div class="task">
+        <h3>Task 30: Different animation duration for mobile/desktop</h3>
+        <p>Mobile: 4s (slow) | Desktop: 1s (fast)</p>
+        <div class="demo-area">
+            <div class="task30-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 31 -->
+    <div class="task">
+        <h3>Task 31: Responsive card layout with hover effects</h3>
+        <div class="demo-area">
+            <div class="task31-container">
+                <div class="task31-card">
+                    <div class="task31-card-img"></div>
+                    <div class="task31-card-body">
+                        <h4>Card 1</h4>
+                        <p>Hover over me!</p>
+                    </div>
+                </div>
+                <div class="task31-card">
+                    <div class="task31-card-img"></div>
+                    <div class="task31-card-body">
+                        <h4>Card 2</h4>
+                        <p>Hover over me!</p>
+                    </div>
+                </div>
+                <div class="task31-card">
+                    <div class="task31-card-img"></div>
+                    <div class="task31-card-body">
+                        <h4>Card 3</h4>
+                        <p>Hover over me!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 32 -->
+    <div class="task">
+        <h3>Task 32: Switch from grid to flex using media queries</h3>
+        <div class="demo-area">
+            <div class="task32-container">
+                <div class="task32-item">Item 1</div>
+                <div class="task32-item">Item 2</div>
+                <div class="task32-item">Item 3</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 33 -->
+    <div class="task">
+        <h3>Task 33: Sidebar slides in on mobile</h3>
+        <div class="demo-area" style="padding: 0;">
+            <button onclick="toggleSidebar()" style="margin: 10px;">Toggle Sidebar</button>
+            <div class="task33-container">
+                <div class="task33-sidebar" id="task33Sidebar">
+                    <h4>Sidebar Menu</h4>
+                    <p>Link 1</p>
+                    <p>Link 2</p>
+                    <p>Link 3</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 34 -->
+    <div class="task">
+        <h3>Task 34: Animate layout reflow on screen resize</h3>
+        <p>Resize your browser to see the smooth transition!</p>
+        <div class="demo-area">
+            <div class="task34-container">
+                <div class="task34-item">Item 1</div>
+                <div class="task34-item">Item 2</div>
+                <div class="task34-item">Item 3</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 35 -->
+    <div class="task">
+        <h3>Task 35: Responsive image gallery with hover zoom</h3>
+        <div class="demo-area">
+            <div class="task35-gallery">
+                <div class="task35-img"></div>
+                <div class="task35-img"></div>
+                <div class="task35-img"></div>
+                <div class="task35-img"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 36 -->
+    <div class="task">
+        <h3>Task 36: Change animation direction with media queries</h3>
+        <p>Mobile: normal | Desktop: alternate-reverse</p>
+        <div class="demo-area">
+            <div class="task36-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 37 -->
+    <div class="task">
+        <h3>Task 37: Different text animation mobile vs desktop</h3>
+        <p>Mobile: Slide | Desktop: Fade & Scale</p>
+        <div class="demo-area">
+            <div class="task37-text">Animated Text!</div>
+        </div>
+    </div>
+
+    <!-- TASK 38 -->
+    <div class="task">
+        <h3>Task 38: Responsive banner with animated text</h3>
+        <div class="demo-area" style="padding: 0;">
+            <div class="task38-banner">
+                <h2>Welcome to Our Site!</h2>
+                <p>This is a responsive animated banner</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 39 -->
+    <div class="task">
+        <h3>Task 39: Reduce animation motion on small screens</h3>
+        <div class="demo-area" style="height: 180px;">
+            <div class="task39-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 40 -->
+    <div class="task">
+        <h3>Task 40: Different hover animations per device</h3>
+        <p>Mobile: Scale | Tablet: Rotate+Scale | Desktop: Lift+Shadow</p>
+        <div class="demo-area">
+            <button class="task40-btn">Hover Me!</button>
+        </div>
+    </div>
+
+    <!-- TASK 41 -->
+    <div class="task">
+        <h3>Task 41: Animate height changes between breakpoints</h3>
+        <p>Resize browser to see height transition!</p>
+        <div class="demo-area">
+            <div class="task41-box">
+                <p>This box height animates when breakpoint changes</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 42 -->
+    <div class="task">
+        <h3>Task 42: Responsive modal with animated open/close</h3>
+        <div class="demo-area">
+            <button onclick="openModal()">Open Modal</button>
+        </div>
+    </div>
+
+    <!-- Modal (outside demo area for proper positioning) -->
+    <div class="task42-overlay" id="task42Modal">
+        <div class="task42-modal">
+            <h3>Modal Title</h3>
+            <p>This is a responsive modal with smooth animations!</p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- TASK 43 -->
+    <div class="task">
+        <h3>Task 43: Change timing function with media queries</h3>
+        <p>Mobile: linear | Tablet: ease-in-out | Desktop: bouncy</p>
+        <div class="demo-area">
+            <div class="task43-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 44 -->
+    <div class="task">
+        <h3>Task 44: Responsive footer with animated links</h3>
+        <div class="demo-area" style="padding: 0;">
+            <div class="task44-footer">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 45 -->
+    <div class="task">
+        <h3>Task 45: Menu items animate differently by screen size</h3>
+        <p>Mobile: Slide right | Desktop: Lift up</p>
+        <div class="demo-area">
+            <div class="task45-menu">
+                <div class="task45-menu-item">Menu 1</div>
+                <div class="task45-menu-item">Menu 2</div>
+                <div class="task45-menu-item">Menu 3</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 46 -->
+    <div class="task">
+        <h3>Task 46: Animate on scroll (Intersection Observer)</h3>
+        <div class="demo-area" style="padding: 0;">
+            <div class="task46-section" id="task46Section">
+                <h3>I animate when scrolled into view!</h3>
+                <p>Using Intersection Observer API</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 47 -->
+    <div class="task">
+        <h3>Task 47: Combine transition and keyframes</h3>
+        <p>Box pulses (keyframes) and changes on hover (transition)</p>
+        <div class="demo-area">
+            <div class="task47-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 48 -->
+    <div class="task">
+        <h3>Task 48: Responsive dashboard with animated cards</h3>
+        <div class="demo-area">
+            <div class="task48-dashboard">
+                <div class="task48-card">
+                    <div class="task48-card-value">1,234</div>
+                    <p>Total Users</p>
+                </div>
+                <div class="task48-card">
+                    <div class="task48-card-value">567</div>
+                    <p>Active Sessions</p>
+                </div>
+                <div class="task48-card">
+                    <div class="task48-card-value">89%</div>
+                    <p>Uptime</p>
+                </div>
+                <div class="task48-card">
+                    <div class="task48-card-value">$12.3K</div>
+                    <p>Revenue</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 49 -->
+    <div class="task">
+        <h3>Task 49: Animations enabled only on desktop</h3>
+        <p>Animation only appears on screens >= 1024px</p>
+        <div class="demo-area" style="height: 180px;">
+            <div class="task49-box"></div>
+        </div>
+    </div>
+
+    <!-- TASK 50 -->
+    <div class="task">
+        <h3>Task 50: Fully responsive page with adaptive animations</h3>
+        <div class="demo-area" style="padding: 0;">
+            <div class="task50-hero">
+                <h2>Adaptive Animation Hero</h2>
+                <p>Different animations for mobile, tablet, and desktop!</p>
+            </div>
+            <div class="task50-features">
+                <div class="task50-feature">
+                    <div class="task50-icon"></div>
+                    <h4>Feature 1</h4>
+                    <p>Responsive design</p>
+                </div>
+                <div class="task50-feature">
+                    <div class="task50-icon"></div>
+                    <h4>Feature 2</h4>
+                    <p>Smooth animations</p>
+                </div>
+                <div class="task50-feature">
+                    <div class="task50-icon"></div>
+                    <h4>Feature 3</h4>
+                    <p>Adaptive effects</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Task 4: Trigger spin animation
+        function triggerSpin() {
+            const box = document.getElementById('task4Box');
+            box.classList.remove('animate');
+            void box.offsetWidth; // Trigger reflow
+            box.classList.add('animate');
+        }
+
+        // Task 12: Change animation speed
+        function setSpeed(speed) {
+            const box = document.getElementById('task12Box');
+            box.classList.remove('fast', 'slow');
+            if (speed !== 'normal') {
+                box.classList.add(speed);
+            }
+        }
+
+        // Task 16: Trigger shake animation
+        function triggerShake() {
+            const box = document.getElementById('task16Box');
+            box.classList.remove('shake');
+            void box.offsetWidth;
+            box.classList.add('shake');
+        }
+
+        // Task 20: Shake box
+        function shakeBox() {
+            const box = document.getElementById('task20Box');
+            box.classList.remove('shaking');
+            void box.offsetWidth;
+            box.classList.add('shaking');
+            setTimeout(() => box.classList.remove('shaking'), 500);
+        }
+
+        // Task 21: Stop and restart animation
+        function stopAnimation() {
+            document.getElementById('task21Box').classList.add('stopped');
+        }
+
+        function restartAnimation() {
+            document.getElementById('task21Box').classList.remove('stopped');
+        }
+
+        // Task 22: Fill bar animation
+        function fillBar() {
+            const fill = document.getElementById('task22Fill');
+            fill.classList.remove('animate');
+            void fill.offsetWidth;
+            fill.classList.add('animate');
+        }
+
+        // Task 29: Toggle mobile menu
+        function toggleMenu() {
+            document.getElementById('task29Menu').classList.toggle('open');
+        }
+
+        // Task 33: Toggle sidebar
+        function toggleSidebar() {
+            document.getElementById('task33Sidebar').classList.toggle('open');
+        }
+
+        // Task 42: Modal functions
+        function openModal() {
+            document.getElementById('task42Modal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('task42Modal').classList.remove('open');
+        }
+
+        // Task 46: Intersection Observer for scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const section = document.getElementById('task46Section');
+            if (section) {
+                observer.observe(section);
+            }
+        });
+    </script>
+</body>
+</html>
